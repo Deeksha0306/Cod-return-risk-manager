@@ -1,0 +1,12 @@
+.vscode
+node_modules
+__pycache__
+updates.md
+data
+.github
+technical_flow.md
+models
+.env
+audit/audit_log.db
+reports/
+api/README.md
