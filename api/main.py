@@ -7,12 +7,21 @@ import joblib
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-REPO_ROOT = os.path.join(os.path.dirname(__file__), "..")
-sys.path.insert(0, os.path.dirname(__file__))
-sys.path.insert(0, os.path.join(REPO_ROOT, "src"))
-sys.path.insert(0, os.path.join(REPO_ROOT, "phase3_policy_engine"))
-sys.path.insert(0, os.path.join(REPO_ROOT, "phase5_explainability"))
-sys.path.insert(0, os.path.join(REPO_ROOT, "agents"))
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+# Add repository root so package-qualified imports resolve
+sys.path.insert(0, REPO_ROOT)
+
+# Add directories containing standalone modules
+for directory in [
+    "api",
+    "src",
+    "phase3_policy_engine",
+    "phase5_explainability",
+    "agents",
+    "audit",
+]:
+    sys.path.insert(0, os.path.join(REPO_ROOT, directory))
 
 from schemas import ScoreRequest, ScoreResponse, ScenarioRequest
 from feature_builder import build_feature_row
