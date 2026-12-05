@@ -10,3 +10,7 @@ models
 audit/audit_log.db
 reports/
 api/README.md
+frontend/package-lock.json
+dist/
+*.pyc
+*.tsbuildinfo
