@@ -1180,7 +1180,9 @@ function nowForInput(): string {
 }
 
 function LiveScoreScreen() {
-  const [apiUrl, setApiUrl] = useState("http://localhost:8000");
+  const [apiUrl, setApiUrl] = useState(
+  import.meta.env.VITE_API_URL || "http://localhost:8000"
+  );
   const [form, setForm] = useState<LiveScoreRequest>({
     customer_id: "CUST12345",
     delivery_pincode: "PIN0250",
