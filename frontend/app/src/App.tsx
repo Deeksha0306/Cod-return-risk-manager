@@ -1203,6 +1203,11 @@ function LiveScoreScreen() {
     setForm((f) => ({ ...f, [key]: value }));
 
   const scoreOrder = async () => {
+        if (!Number.isInteger(form.item_count) || form.item_count < 1 || form.item_count > 10) {
+      setResult(null);
+      setError("Item count must be a whole number from 1 to 10.");
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
@@ -1332,10 +1337,9 @@ function LiveScoreScreen() {
             <div style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
               <WifiOff size={18} color={T.block} style={{ flexShrink: 0, marginTop: 2 }} />
               <div style={{ fontSize: 13, color: T.text, lineHeight: 1.6 }}>
-                <strong style={{ color: T.block }}>Could not reach the API.</strong><br />
-                {error}<br /><br />
-                Make sure the backend is running: <code style={{ fontFamily: "'JetBrains Mono', monospace" }}>
-                  cd api &amp;&amp; uvicorn main:app --port 8000</code>
+                <strong style={{ color: T.block }}>Could not score this order.</strong>
+              <br />
+              {error}
               </div>
             </div>
           </Card>
