@@ -4,6 +4,10 @@ CORDON estimates the probability that a cash-on-delivery (COD) order will return
 
 **On the synthetic test set, CORDON reduced simulated cost per order by 11.5% versus approving every order.** The frozen policy flagged 22.8% of test orders against a 20% review-capacity target.
 
+**[Live Demo](https://cordon-frontend.onrender.com/)**
+
+![CORDON dashboard showing a live order-scoring result](docs/images/cordon-dashboard.png)
+
 ## Run locally
 
 ### API on Windows Command Prompt
